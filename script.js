@@ -1,75 +1,24 @@
-//  Find the Prime Factorization (Return as an Array)
+//  Check if a Number Is a Powerful Number
 
-// function primeFactorization(n) {
-//   let factors = [];
+// const primeFactors = {};
+// function primeFactorizationInExponentForm(num) {
+//   while (num % 2 === 0) {
+//     primeFactors[2] = (primeFactors[2] || 0) + 1;
+//     num = num / 2;
+//   }
 
-//   for (let i = 2; i * i <= n; i++) {
-//     while (n % i === 0) {
-//       factors.push(i);
-//       n = n / i;
+//   let factor = 3;
+//   while (factor <= Math.sqrt(num)) {
+//     while (num % factor === 0) {
+//       primeFactors[factor] = (primeFactors[factor] || 0) + 1;
+//       num = num / factor;
 //     }
+//     factor += 2;
 //   }
 
-//   if (n > 1) {
-//     factors.push(n);
-//   }
+//   if (num > 2) primeFactors[num] = (primeFactors[num] || 0) + 1;
 
-//   return factors;
+//   return Math.min(...Object.values(primeFactors)) >= 2;
 // }
 
-// console.log(primeFactorization(84));
-
-// *******************************************************************************************************
-
-// Factorization in Exponent Form
-
-// function factorExponentForm(n) {
-//   let result = "";
-//   let count;
-
-//   for (let i = 2; i * i <= n; i++) {
-//     count = 0;
-
-//     while (n % i === 0) {
-//       count++;
-//       n = n / i;
-//     }
-
-//     if (count > 0) {
-//       result += i + "^" + count + " × ";
-//     }
-//   }
-
-//   if (n > 1) {
-//     result += n + "^1 × ";
-//   }
-
-//   return result.slice(0, -3); 
-// }
-
-// console.log(factorExponentForm(360));
-
-// *******************************************************************************************************
-
-// Distinct Prime Factor Count
-
-// function countDistinctPrimeFactors(n) {
-//   let count = 0;
-
-//   for (let i = 2; i * i <= n; i++) {
-//     if (n % i === 0) {
-//       count++;
-//       while (n % i === 0) {
-//         n = n / i;
-//       }
-//     }
-//   }
-
-//   if (n > 1) count++;
-
-//   return count;
-// }
-
-// console.log(countDistinctPrimeFactors(100));
-
-// *******************************************************************************************************
+// console.log(primeFactorizationInExponentForm(35));
